@@ -1,0 +1,1110 @@
+{
+ "schema": 1,
+ "geradoDe": "dados/*.csv e evidencias/",
+ "evidencias": {
+  "data": "2026-11-30",
+  "executadoEm": "2026-11-30T23:39:42Z",
+  "versaoApi": "3.5.0",
+  "url": "https://github.com/felipeccguimaraes003-png/serverest-documentacao-qa/blob/main/evidencias/2026-11-30/avulsos.md"
+ },
+ "suites": {
+  "SR": {
+   "nome": "pytest",
+   "resultado": "https://felipeccguimaraes003-png.github.io/serverest-testes-api-pytest/resultado.json",
+   "pagina": "https://felipeccguimaraes003-png.github.io/serverest-testes-api-pytest/",
+   "repo": "https://github.com/felipeccguimaraes003-png/serverest-testes-api-pytest"
+  },
+  "PN": {
+   "nome": "Newman",
+   "resultado": "https://felipeccguimaraes003-png.github.io/serverest-postman-newman/resultado.json",
+   "pagina": "https://felipeccguimaraes003-png.github.io/serverest-postman-newman/",
+   "repo": "https://github.com/felipeccguimaraes003-png/serverest-postman-newman"
+  }
+ },
+ "regras": [
+  {
+   "id": "RN-01",
+   "modulo": "Login",
+   "regra": "Login com e-mail e senha cadastrados devolve um token Bearer válido por 10 minutos",
+   "fonte": "POST /login"
+  },
+  {
+   "id": "RN-02",
+   "modulo": "Login",
+   "regra": "Login com e-mail ou senha incorretos devolve 401",
+   "fonte": "POST /login"
+  },
+  {
+   "id": "RN-03",
+   "modulo": "Login",
+   "regra": "Rotas protegidas recusam token ausente, inválido, expirado ou de usuário excluído (401)",
+   "fonte": "components.responses.TokenInvalido"
+  },
+  {
+   "id": "RN-04",
+   "modulo": "Usuários",
+   "regra": "Não é permitido cadastrar usuário com e-mail já utilizado",
+   "fonte": "POST /usuarios"
+  },
+  {
+   "id": "RN-05",
+   "modulo": "Usuários",
+   "regra": "Cadastro de usuário exige nome, e-mail válido, senha e administrador \"true\" ou \"false\"; ID no formato certo",
+   "fonte": "POST /usuarios, GET /usuarios/{_id}"
+  },
+  {
+   "id": "RN-06",
+   "modulo": "Usuários",
+   "regra": "PUT de usuário com ID inexistente faz cadastro novo em vez de alteração",
+   "fonte": "PUT /usuarios/{_id}"
+  },
+  {
+   "id": "RN-07",
+   "modulo": "Usuários",
+   "regra": "Não é permitido excluir usuário com carrinho",
+   "fonte": "DELETE /usuarios/{_id}"
+  },
+  {
+   "id": "RN-08",
+   "modulo": "Produtos",
+   "regra": "Só administrador cadastra, edita e exclui produtos (403 para quem não é)",
+   "fonte": "POST, PUT e DELETE /produtos"
+  },
+  {
+   "id": "RN-09",
+   "modulo": "Produtos",
+   "regra": "Não é permitido cadastrar produto com nome já utilizado",
+   "fonte": "POST /produtos"
+  },
+  {
+   "id": "RN-10",
+   "modulo": "Produtos",
+   "regra": "Produto exige nome, preço inteiro maior que zero e quantidade inteira maior ou igual a zero",
+   "fonte": "POST /produtos"
+  },
+  {
+   "id": "RN-11",
+   "modulo": "Produtos",
+   "regra": "PUT de produto altera o cadastro; com ID inexistente faz cadastro novo",
+   "fonte": "PUT /produtos/{_id}"
+  },
+  {
+   "id": "RN-12",
+   "modulo": "Produtos",
+   "regra": "Não é permitido excluir produto que faz parte de carrinho",
+   "fonte": "DELETE /produtos/{_id}"
+  },
+  {
+   "id": "RN-13",
+   "modulo": "Carrinho e estoque",
+   "regra": "Carrinho exige token e cada usuário só pode ter um carrinho",
+   "fonte": "POST /carrinhos"
+  },
+  {
+   "id": "RN-14",
+   "modulo": "Carrinho e estoque",
+   "regra": "Itens do carrinho: sem produto repetido, produto existente, quantidade inteira positiva e até o estoque",
+   "fonte": "POST /carrinhos"
+  },
+  {
+   "id": "RN-15",
+   "modulo": "Carrinho e estoque",
+   "regra": "Cadastrar carrinho baixa o estoque de cada produto e calcula o total",
+   "fonte": "POST /carrinhos"
+  },
+  {
+   "id": "RN-16",
+   "modulo": "Carrinho e estoque",
+   "regra": "Concluir compra exclui o carrinho e mantém a baixa do estoque",
+   "fonte": "DELETE /carrinhos/concluir-compra"
+  },
+  {
+   "id": "RN-17",
+   "modulo": "Carrinho e estoque",
+   "regra": "Cancelar compra exclui o carrinho e devolve o estoque",
+   "fonte": "DELETE /carrinhos/cancelar-compra"
+  },
+  {
+   "id": "RN-18",
+   "modulo": "Contrato e documentação",
+   "regra": "As respostas seguem o contrato publicado (campos e tipos)",
+   "fonte": "swagger.json"
+  },
+  {
+   "id": "RN-19",
+   "modulo": "Contrato e documentação",
+   "regra": "A documentação (Swagger) descreve cada rota corretamente nos três idiomas",
+   "fonte": "swagger.json?lang="
+  }
+ ],
+ "casos": [
+  {
+   "id": "CT-001",
+   "regra": "RN-01",
+   "titulo": "Login com e-mail e senha cadastrados devolve token",
+   "tipo": "Positivo",
+   "prioridade": "Crítica",
+   "esperado": "200, mensagem \"Login realizado com sucesso\" e authorization começando com \"Bearer \"",
+   "automacao": [
+    "SR-AUTH-001",
+    "PN-LOJA-002",
+    "PN-CLI-003"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-002",
+   "regra": "RN-02",
+   "titulo": "Senha incorreta devolve 401",
+   "tipo": "Negativo",
+   "prioridade": "Alta",
+   "esperado": "401 \"Email e/ou senha inválidos\" e nenhum token",
+   "automacao": [
+    "SR-AUTH-002",
+    "PN-CLI-002"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-003",
+   "regra": "RN-02",
+   "titulo": "E-mail não cadastrado devolve 401",
+   "tipo": "Negativo",
+   "prioridade": "Alta",
+   "esperado": "401 \"Email e/ou senha inválidos\"",
+   "automacao": [
+    "SR-AUTH-003"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-004",
+   "regra": "RN-03",
+   "titulo": "Cadastrar produto sem token devolve 401",
+   "tipo": "Negativo",
+   "prioridade": "Crítica",
+   "esperado": "401 \"Token de acesso ausente, inválido, expirado ou usuário do token não existe mais\"",
+   "automacao": [
+    "SR-AUTH-004"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-005",
+   "regra": "RN-03",
+   "titulo": "Token inválido devolve 401",
+   "tipo": "Negativo",
+   "prioridade": "Alta",
+   "esperado": "401 com a mesma mensagem de token inválido",
+   "automacao": [
+    "SR-AUTH-005"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-006",
+   "regra": "RN-03",
+   "titulo": "Token de usuário excluído devolve 401",
+   "tipo": "Negativo",
+   "prioridade": "Média",
+   "esperado": "401: o token de quem não existe mais não serve",
+   "automacao": [],
+   "bug": null,
+   "avulso": {
+    "resultado": "Passou",
+    "obtido": "401: Token de acesso ausente, inválido, expirado ou usuário do token não existe mais",
+    "chamadas": [
+     {
+      "metodo": "DELETE",
+      "rota": "/usuarios/TPc4qUq5xGa3Wld5",
+      "status": 200,
+      "ms": 15
+     },
+     {
+      "metodo": "POST",
+      "rota": "/produtos",
+      "status": 401,
+      "ms": 16
+     }
+    ]
+   }
+  },
+  {
+   "id": "CT-007",
+   "regra": "RN-05",
+   "titulo": "Cadastro de usuário válido devolve 201",
+   "tipo": "Positivo",
+   "prioridade": "Crítica",
+   "esperado": "201 \"Cadastro realizado com sucesso\" e _id",
+   "automacao": [
+    "SR-USER-001",
+    "PN-LOJA-001",
+    "PN-CLI-001"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-008",
+   "regra": "RN-04",
+   "titulo": "E-mail já cadastrado devolve 400",
+   "tipo": "Negativo",
+   "prioridade": "Alta",
+   "esperado": "400 \"Este email já está sendo usado\"",
+   "automacao": [
+    "SR-USER-002"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-009",
+   "regra": "RN-04",
+   "titulo": "Mesmo e-mail com maiúsculas diferentes é recusado",
+   "tipo": "Negativo",
+   "prioridade": "Média",
+   "esperado": "400 \"Este email já está sendo usado\": e-mail não diferencia maiúsculas",
+   "automacao": [],
+   "bug": "BUG-002",
+   "avulso": {
+    "resultado": "Falhou",
+    "obtido": "primeiro cadastro 201, segundo cadastro 201: Cadastro realizado com sucesso",
+    "chamadas": [
+     {
+      "metodo": "POST",
+      "rota": "/usuarios",
+      "status": 201,
+      "ms": 5
+     },
+     {
+      "metodo": "POST",
+      "rota": "/usuarios",
+      "status": 201,
+      "ms": 26
+     }
+    ]
+   }
+  },
+  {
+   "id": "CT-010",
+   "regra": "RN-05",
+   "titulo": "E-mail sem @ é recusado",
+   "tipo": "Negativo",
+   "prioridade": "Média",
+   "esperado": "400 \"email deve ser um email válido\"",
+   "automacao": [
+    "SR-CONT-005"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-011",
+   "regra": "RN-05",
+   "titulo": "Nome só com espaços é recusado no cadastro de usuário",
+   "tipo": "Negativo",
+   "prioridade": "Baixa",
+   "esperado": "400 \"nome não pode ficar em branco\", como já acontece no cadastro de produto",
+   "automacao": [],
+   "bug": "BUG-003",
+   "avulso": {
+    "resultado": "Falhou",
+    "obtido": "usuário: 201 Cadastro realizado com sucesso; produto: 400 {'nome': 'nome não pode ficar em branco'}",
+    "chamadas": [
+     {
+      "metodo": "POST",
+      "rota": "/usuarios",
+      "status": 201,
+      "ms": 6
+     },
+     {
+      "metodo": "POST",
+      "rota": "/produtos",
+      "status": 400,
+      "ms": 28
+     }
+    ]
+   }
+  },
+  {
+   "id": "CT-012",
+   "regra": "RN-05",
+   "titulo": "administrador fora de \"true\" ou \"false\" é recusado",
+   "tipo": "Negativo",
+   "prioridade": "Baixa",
+   "esperado": "400 nos dois envios",
+   "automacao": [],
+   "bug": null,
+   "avulso": {
+    "resultado": "Passou",
+    "obtido": "status [400, 400]",
+    "chamadas": [
+     {
+      "metodo": "POST",
+      "rota": "/usuarios",
+      "status": 400,
+      "ms": 27
+     },
+     {
+      "metodo": "POST",
+      "rota": "/usuarios",
+      "status": 400,
+      "ms": 16
+     }
+    ]
+   }
+  },
+  {
+   "id": "CT-013",
+   "regra": "RN-05",
+   "titulo": "Busca de usuário por ID inválido devolve 400",
+   "tipo": "Negativo",
+   "prioridade": "Baixa",
+   "esperado": "400 \"id deve ter exatamente 16 caracteres alfanuméricos\"",
+   "automacao": [
+    "SR-USER-005"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-014",
+   "regra": "RN-06",
+   "titulo": "PUT de usuário com ID inexistente cria cadastro novo",
+   "tipo": "Positivo",
+   "prioridade": "Média",
+   "esperado": "201 \"Cadastro realizado com sucesso\" e um _id novo",
+   "automacao": [
+    "SR-USER-003"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-015",
+   "regra": "RN-07",
+   "titulo": "Não exclui usuário com carrinho",
+   "tipo": "Negativo",
+   "prioridade": "Alta",
+   "esperado": "400 \"Não é permitido excluir usuário com carrinho cadastrado\"",
+   "automacao": [
+    "SR-USER-004"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-016",
+   "regra": "RN-07",
+   "titulo": "Exclui usuário sem carrinho",
+   "tipo": "Positivo",
+   "prioridade": "Média",
+   "esperado": "200 \"Registro excluído com sucesso\" e o usuário some",
+   "automacao": [
+    "PN-FIM-003",
+    "PN-FIM-004",
+    "PN-FIM-005"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-017",
+   "regra": "RN-08",
+   "titulo": "Admin cadastra produto",
+   "tipo": "Positivo",
+   "prioridade": "Crítica",
+   "esperado": "201 e o produto volta igual ao que foi cadastrado",
+   "automacao": [
+    "SR-PROD-001",
+    "PN-LOJA-003",
+    "PN-LOJA-004"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-018",
+   "regra": "RN-08",
+   "titulo": "Cliente recebe 403 ao cadastrar produto",
+   "tipo": "Negativo",
+   "prioridade": "Crítica",
+   "esperado": "403 \"Rota exclusiva para administradores\"",
+   "automacao": [
+    "SR-PROD-002",
+    "PN-CLI-004"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-019",
+   "regra": "RN-08",
+   "titulo": "Cliente recebe 403 ao excluir produto",
+   "tipo": "Negativo",
+   "prioridade": "Alta",
+   "esperado": "403 e o produto continua lá",
+   "automacao": [
+    "SR-PROD-006"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-020",
+   "regra": "RN-09",
+   "titulo": "Nome de produto duplicado devolve 400",
+   "tipo": "Negativo",
+   "prioridade": "Alta",
+   "esperado": "400 \"Já existe produto com esse nome\"",
+   "automacao": [
+    "SR-PROD-003"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-021",
+   "regra": "RN-10",
+   "titulo": "Preço negativo é recusado",
+   "tipo": "Negativo",
+   "prioridade": "Média",
+   "esperado": "400 \"preco deve ser um número positivo\"",
+   "automacao": [
+    "SR-CONT-006"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-022",
+   "regra": "RN-10",
+   "titulo": "Nome de produto vazio é recusado",
+   "tipo": "Negativo",
+   "prioridade": "Média",
+   "esperado": "400 \"nome não pode ficar em branco\"",
+   "automacao": [
+    "SR-CONT-007"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-023",
+   "regra": "RN-10",
+   "titulo": "Preço e quantidade decimais são recusados",
+   "tipo": "Negativo",
+   "prioridade": "Média",
+   "esperado": "400 \"deve ser um inteiro\" nos dois",
+   "automacao": [],
+   "bug": null,
+   "avulso": {
+    "resultado": "Passou",
+    "obtido": "400 {'preco': 'preco deve ser um inteiro'}; 400 {'quantidade': 'quantidade deve ser um inteiro'}",
+    "chamadas": [
+     {
+      "metodo": "POST",
+      "rota": "/produtos",
+      "status": 400,
+      "ms": 17
+     },
+     {
+      "metodo": "POST",
+      "rota": "/produtos",
+      "status": 400,
+      "ms": 15
+     }
+    ]
+   }
+  },
+  {
+   "id": "CT-024",
+   "regra": "RN-11",
+   "titulo": "Admin edita produto",
+   "tipo": "Positivo",
+   "prioridade": "Alta",
+   "esperado": "200 \"Registro alterado com sucesso\" e o preço novo gravado",
+   "automacao": [
+    "SR-PROD-004"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-025",
+   "regra": "RN-11",
+   "titulo": "PUT de produto com ID inexistente cria cadastro novo",
+   "tipo": "Positivo",
+   "prioridade": "Baixa",
+   "esperado": "201 \"Cadastro realizado com sucesso\" e um _id novo",
+   "automacao": [],
+   "bug": null,
+   "avulso": {
+    "resultado": "Passou",
+    "obtido": "201: {'message': 'Cadastro realizado com sucesso', '_id': 'vYLNB0846ADNqrV1'}",
+    "chamadas": [
+     {
+      "metodo": "PUT",
+      "rota": "/produtos/naoexiste1234567",
+      "status": 201,
+      "ms": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "CT-026",
+   "regra": "RN-12",
+   "titulo": "Não exclui produto que está em carrinho",
+   "tipo": "Negativo",
+   "prioridade": "Alta",
+   "esperado": "400 \"Não é permitido excluir produto que faz parte de carrinho\"",
+   "automacao": [
+    "SR-PROD-005"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-027",
+   "regra": "RN-12",
+   "titulo": "Exclui produto fora de carrinho",
+   "tipo": "Positivo",
+   "prioridade": "Média",
+   "esperado": "200 e o produto some",
+   "automacao": [
+    "PN-FIM-002"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-028",
+   "regra": "RN-13",
+   "titulo": "Carrinho sem token devolve 401",
+   "tipo": "Negativo",
+   "prioridade": "Crítica",
+   "esperado": "401 de token ausente",
+   "automacao": [
+    "PN-CLI-005"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-029",
+   "regra": "RN-13",
+   "titulo": "Segundo carrinho do mesmo usuário devolve 400",
+   "tipo": "Negativo",
+   "prioridade": "Alta",
+   "esperado": "400 \"Não é permitido ter mais de 1 carrinho\"",
+   "automacao": [
+    "SR-CART-005",
+    "PN-COMP-005"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-030",
+   "regra": "RN-14",
+   "titulo": "Produto repetido no carrinho devolve 400",
+   "tipo": "Negativo",
+   "prioridade": "Média",
+   "esperado": "400 \"Não é permitido possuir produto duplicado\"",
+   "automacao": [
+    "SR-CART-006"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-031",
+   "regra": "RN-14",
+   "titulo": "Produto inexistente no carrinho devolve 400",
+   "tipo": "Negativo",
+   "prioridade": "Média",
+   "esperado": "400 \"Produto não encontrado\"",
+   "automacao": [
+    "SR-CART-007"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-032",
+   "regra": "RN-14",
+   "titulo": "Quantidade maior que o estoque devolve 400",
+   "tipo": "Negativo",
+   "prioridade": "Crítica",
+   "esperado": "400 \"Produto não possui quantidade suficiente\" e o estoque não muda",
+   "automacao": [
+    "SR-CART-004",
+    "PN-VOLTA-005"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-033",
+   "regra": "RN-14",
+   "titulo": "Quantidade 0, negativa ou decimal no carrinho é recusada",
+   "tipo": "Negativo",
+   "prioridade": "Média",
+   "esperado": "400 nos três e o estoque continua 10",
+   "automacao": [],
+   "bug": null,
+   "avulso": {
+    "resultado": "Passou",
+    "obtido": "status [400, 400, 400], estoque 10",
+    "chamadas": [
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 30
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 16
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 15
+     },
+     {
+      "metodo": "GET",
+      "rota": "/produtos/ei0sVv5yzwRh9HEu",
+      "status": 200,
+      "ms": 14
+     }
+    ]
+   }
+  },
+  {
+   "id": "CT-034",
+   "regra": "RN-14",
+   "titulo": "20 clientes ao mesmo tempo pelo último item: só um leva",
+   "tipo": "Negativo",
+   "prioridade": "Alta",
+   "esperado": "Em cada rodada: um 201, dezenove 400 e estoque 0, nunca negativo",
+   "automacao": [],
+   "bug": null,
+   "avulso": {
+    "resultado": "Passou",
+    "obtido": "rodada 1: 1 carrinho criado, estoque 0; rodada 2: 1 carrinho criado, estoque 0; rodada 3: 1 carrinho criado, estoque 0; rodada 4: 1 carrinho criado, estoque 0; rodada 5: 1 carrinho criado, estoque 0",
+    "chamadas": [
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 18
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 16
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 201,
+      "ms": 30
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 29
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 29
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 29
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 34
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 37
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 39
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 44
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 48
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 49
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 53
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 58
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 60
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 64
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 67
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 71
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 75
+     },
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 400,
+      "ms": 79
+     },
+     {
+      "metodo": "GET",
+      "rota": "/produtos/ITZhaJUSSLkhPS9q",
+      "status": 200,
+      "ms": 4
+     },
+     {
+      "metodo": "GET",
+      "rota": "/produtos/fsZxZHzA6zO0A8zH",
+      "status": 200,
+      "ms": 15
+     },
+     {
+      "metodo": "GET",
+      "rota": "/produtos/UuVyGJcIJouQzf0F",
+      "status": 200,
+      "ms": 5
+     },
+     {
+      "metodo": "GET",
+      "rota": "/produtos/Z7BUSCUsPNEO1rFq",
+      "status": 200,
+      "ms": 5
+     },
+     {
+      "metodo": "GET",
+      "rota": "/produtos/l3zo69UEXvDtai1j",
+      "status": 200,
+      "ms": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "CT-035",
+   "regra": "RN-15",
+   "titulo": "Criar carrinho baixa o estoque",
+   "tipo": "Positivo",
+   "prioridade": "Crítica",
+   "esperado": "O estoque cai exatamente N",
+   "automacao": [
+    "SR-CART-001",
+    "PN-COMP-001",
+    "PN-COMP-002",
+    "PN-COMP-003",
+    "PN-VOLTA-001",
+    "PN-VOLTA-002"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-036",
+   "regra": "RN-15",
+   "titulo": "Total do carrinho é preço × quantidade",
+   "tipo": "Positivo",
+   "prioridade": "Alta",
+   "esperado": "precoTotal 360 e quantidadeTotal 3",
+   "automacao": [
+    "PN-COMP-004"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-037",
+   "regra": "RN-15",
+   "titulo": "Preço alterado depois não muda o carrinho aberto",
+   "tipo": "Positivo",
+   "prioridade": "Média",
+   "esperado": "O carrinho continua com precoUnitario 50 e precoTotal 50",
+   "automacao": [],
+   "bug": null,
+   "avulso": {
+    "resultado": "Passou",
+    "obtido": "precoUnitario 50, precoTotal 50",
+    "chamadas": [
+     {
+      "metodo": "POST",
+      "rota": "/carrinhos",
+      "status": 201,
+      "ms": 18
+     },
+     {
+      "metodo": "PUT",
+      "rota": "/produtos/NucCy7ITgr2SDwGD",
+      "status": 200,
+      "ms": 29
+     },
+     {
+      "metodo": "GET",
+      "rota": "/carrinhos/Ief1HZEQFQQxb5Ix",
+      "status": 200,
+      "ms": 29
+     }
+    ]
+   }
+  },
+  {
+   "id": "CT-038",
+   "regra": "RN-16",
+   "titulo": "Concluir compra mantém a baixa",
+   "tipo": "Positivo",
+   "prioridade": "Crítica",
+   "esperado": "200, carrinho excluído e o estoque não volta",
+   "automacao": [
+    "SR-CART-003",
+    "PN-COMP-006",
+    "PN-COMP-007"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-039",
+   "regra": "RN-17",
+   "titulo": "Cancelar compra devolve o estoque inteiro",
+   "tipo": "Positivo",
+   "prioridade": "Crítica",
+   "esperado": "200 e o estoque volta ao valor de antes do carrinho",
+   "automacao": [
+    "SR-CART-002",
+    "PN-VOLTA-003",
+    "PN-VOLTA-004"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-040",
+   "regra": "RN-18",
+   "titulo": "Login segue o contrato",
+   "tipo": "Positivo",
+   "prioridade": "Média",
+   "esperado": "Campos message e authorization, ambos texto",
+   "automacao": [
+    "SR-CONT-001"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-041",
+   "regra": "RN-18",
+   "titulo": "Lista de usuários segue o contrato",
+   "tipo": "Positivo",
+   "prioridade": "Média",
+   "esperado": "quantidade inteiro e usuarios com nome, email, password, administrador e _id",
+   "automacao": [
+    "SR-CONT-002"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-042",
+   "regra": "RN-18",
+   "titulo": "Lista de produtos segue o contrato",
+   "tipo": "Positivo",
+   "prioridade": "Média",
+   "esperado": "quantidade inteiro e produtos com nome, preco, descricao, quantidade e _id",
+   "automacao": [
+    "SR-CONT-003",
+    "PN-FIM-001"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-043",
+   "regra": "RN-18",
+   "titulo": "Carrinho segue o contrato",
+   "tipo": "Positivo",
+   "prioridade": "Média",
+   "esperado": "produtos, precoTotal, quantidadeTotal, idUsuario e _id com os tipos certos",
+   "automacao": [
+    "SR-CONT-004"
+   ],
+   "bug": null,
+   "avulso": null
+  },
+  {
+   "id": "CT-044",
+   "regra": "RN-19",
+   "titulo": "Swagger em português descreve o PUT /produtos corretamente",
+   "tipo": "Positivo",
+   "prioridade": "Baixa",
+   "esperado": "A descrição fala em produto com o ID informado, como em inglês e espanhol",
+   "automacao": [],
+   "bug": "BUG-001",
+   "avulso": {
+    "resultado": "Falhou",
+    "obtido": "pt-BR: \"Caso não seja encontrado usuário com o ID informado é realizado novo cadastro ao invés de alteração.\"",
+    "chamadas": [
+     {
+      "metodo": "GET",
+      "rota": "/swagger.json?lang=pt-BR",
+      "status": 200,
+      "ms": 6
+     },
+     {
+      "metodo": "GET",
+      "rota": "/swagger.json?lang=en",
+      "status": 200,
+      "ms": 27
+     },
+     {
+      "metodo": "GET",
+      "rota": "/swagger.json?lang=es",
+      "status": 200,
+      "ms": 7
+     }
+    ]
+   }
+  }
+ ],
+ "bugs": [
+  {
+   "id": "BUG-001",
+   "titulo": "Swagger em português fala em \"usuário\" na rota de editar produto",
+   "regra": "RN-19",
+   "severidade": "Baixa",
+   "prioridade": "Baixa",
+   "status": "Aberto",
+   "arquivo": "BUG-001-swagger-put-produtos.md",
+   "evidencia": "CT-044",
+   "url": "https://github.com/felipeccguimaraes003-png/serverest-documentacao-qa/blob/main/docs/bugs/BUG-001-swagger-put-produtos.md"
+  },
+  {
+   "id": "BUG-002",
+   "titulo": "Cadastro aceita o mesmo e-mail com maiúsculas diferentes",
+   "regra": "RN-04",
+   "severidade": "Média",
+   "prioridade": "Alta",
+   "status": "Aberto",
+   "arquivo": "BUG-002-email-maiusculas-duplica-cadastro.md",
+   "evidencia": "CT-009",
+   "url": "https://github.com/felipeccguimaraes003-png/serverest-documentacao-qa/blob/main/docs/bugs/BUG-002-email-maiusculas-duplica-cadastro.md"
+  },
+  {
+   "id": "BUG-003",
+   "titulo": "Cadastro de usuário aceita nome só com espaços",
+   "regra": "RN-05",
+   "severidade": "Baixa",
+   "prioridade": "Média",
+   "status": "Aberto",
+   "arquivo": "BUG-003-nome-usuario-em-branco.md",
+   "evidencia": "CT-011",
+   "url": "https://github.com/felipeccguimaraes003-png/serverest-documentacao-qa/blob/main/docs/bugs/BUG-003-nome-usuario-em-branco.md"
+  },
+  {
+   "id": "BUG-004",
+   "titulo": "Qualquer pessoa, sem token, promove um cliente a administrador",
+   "regra": "—",
+   "severidade": "Crítica",
+   "prioridade": "Baixa",
+   "status": "Fechado: por projeto",
+   "arquivo": "BUG-004-promover-admin-sem-token.md",
+   "evidencia": "EXP-01",
+   "url": "https://github.com/felipeccguimaraes003-png/serverest-documentacao-qa/blob/main/docs/bugs/BUG-004-promover-admin-sem-token.md"
+  }
+ ],
+ "achados": [
+  {
+   "id": "EXP-01",
+   "titulo": "PUT /usuarios sem token promove cliente a administrador",
+   "obtido": "PUT sem token: 200; depois o ex-cliente cadastrou produto: 201"
+  },
+  {
+   "id": "EXP-02",
+   "titulo": "Ajuste de estoque com carrinho aberto e depois cancelado",
+   "obtido": "estoque com o carrinho aberto 7; admin acertou para 10; depois do cancelamento 13"
+  },
+  {
+   "id": "EXP-03",
+   "titulo": "Número enviado como texto",
+   "obtido": "201; gravado como preco=10, quantidade=5"
+  },
+  {
+   "id": "EXP-04",
+   "titulo": "Senha de 1 caractere",
+   "obtido": "201: Cadastro realizado com sucesso"
+  }
+ ]
+}

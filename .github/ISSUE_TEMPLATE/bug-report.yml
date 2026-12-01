@@ -1,0 +1,78 @@
+name: Bug report
+description: Um defeito encontrado na ServeRest, com passos e evidência
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Um bug por issue. Se não der para reproduzir com os passos abaixo, ainda não é bug: é suspeita.
+  - type: input
+    id: regra
+    attributes:
+      label: Regra e caso de teste
+      description: A regra do plano (RN-xx) e o caso que falhou (CT-xxx). Se não houver regra, diga de onde veio (ex.: sessão exploratória).
+      placeholder: RN-04 · CT-009
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      placeholder: ServeRest 3.5.0, Docker paulogoncalvesbh/serverest:latest, http://localhost:3000
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      description: Numerados, com o curl de cada requisição.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+      description: Status e corpo da resposta, e de onde vem essa expectativa (Swagger, regra, outro módulo).
+    validations:
+      required: true
+  - type: textarea
+    id: obtido
+    attributes:
+      label: Resultado obtido
+      description: Status e corpo da resposta de verdade.
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: severidade
+    attributes:
+      label: Severidade (o tamanho do estrago)
+      options:
+        - Crítica · perde dinheiro, estoque ou controle de acesso
+        - Alta · desrespeita uma regra escrita
+        - Média · dado ou cadastro inconsistente
+        - Baixa · texto ou incômodo pequeno
+    validations:
+      required: true
+  - type: dropdown
+    id: prioridade
+    attributes:
+      label: Prioridade (a urgência de corrigir)
+      options:
+        - Alta
+        - Média
+        - Baixa
+    validations:
+      required: true
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Impacto
+      description: Quem sofre com isso e como.
+  - type: input
+    id: evidencia
+    attributes:
+      label: Link da evidência
+      placeholder: evidencias/2026-11-30/avulsos.md#ct-009

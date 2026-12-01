@@ -1,0 +1,52 @@
+name: Documentos e página
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # confere de novo a cada 3 dias: se o pytest ou o Newman ganharem um teste sem caso, o job fica vermelho
+    - cron: '0 10 */3 * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Casos, matriz e o JSON da página saem das planilhas em dados/.
+      # Falha se alguém editou a planilha e esqueceu de gerar, ou se algum teste
+      # publicado do pytest ou do Newman não estiver ligado a um caso.
+      - name: Conferir planilhas, documentos gerados e rastreabilidade
+        run: python tools/gerar_documentos.py --conferir --rodadas
+
+      - name: Guardar o site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicar:
+    needs: conferir
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

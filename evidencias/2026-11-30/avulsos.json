@@ -1,0 +1,1189 @@
+{
+ "data": "2026-11-30",
+ "executadoEm": "2026-11-30T23:39:42Z",
+ "versaoApi": "3.5.0",
+ "casos": [
+  {
+   "id": "CT-006",
+   "titulo": "Token de usuário excluído devolve 401",
+   "esperado": "POST /produtos com o token de um admin excluído devolve 401",
+   "obtido": "401: Token de acesso ausente, inválido, expirado ou usuário do token não existe mais",
+   "resultado": "Passou",
+   "chamadas": [
+    {
+     "metodo": "DELETE",
+     "rota": "/usuarios/TPc4qUq5xGa3Wld5",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "message": "Registro excluído com sucesso"
+     },
+     "ms": 15
+    },
+    {
+     "metodo": "POST",
+     "rota": "/produtos",
+     "corpo": {
+      "nome": "Fantasma 1796081982",
+      "preco": 1,
+      "descricao": "x",
+      "quantidade": 1
+     },
+     "comToken": true,
+     "status": 401,
+     "resposta": {
+      "message": "Token de acesso ausente, inválido, expirado ou usuário do token não existe mais"
+     },
+     "ms": 16
+    }
+   ]
+  },
+  {
+   "id": "CT-009",
+   "titulo": "Mesmo e-mail com maiúsculas diferentes é recusado",
+   "esperado": "O segundo cadastro devolve 400 \"Este email já está sendo usado\"",
+   "obtido": "primeiro cadastro 201, segundo cadastro 201: Cadastro realizado com sucesso",
+   "resultado": "Falhou",
+   "chamadas": [
+    {
+     "metodo": "POST",
+     "rota": "/usuarios",
+     "corpo": {
+      "nome": "Cliente A",
+      "email": "Cliente.1796081982@QA.dev",
+      "password": "senha123",
+      "administrador": "false"
+     },
+     "comToken": false,
+     "status": 201,
+     "resposta": {
+      "message": "Cadastro realizado com sucesso",
+      "_id": "ymYoXGtL4qzK6zGS"
+     },
+     "ms": 5
+    },
+    {
+     "metodo": "POST",
+     "rota": "/usuarios",
+     "corpo": {
+      "nome": "Cliente B",
+      "email": "cliente.1796081982@qa.dev",
+      "password": "senha123",
+      "administrador": "false"
+     },
+     "comToken": false,
+     "status": 201,
+     "resposta": {
+      "message": "Cadastro realizado com sucesso",
+      "_id": "iYxNZ0MUvvy6BYPA"
+     },
+     "ms": 26
+    }
+   ]
+  },
+  {
+   "id": "CT-011",
+   "titulo": "Nome só com espaços é recusado no cadastro de usuário",
+   "esperado": "400 \"nome não pode ficar em branco\", como no cadastro de produto",
+   "obtido": "usuário: 201 Cadastro realizado com sucesso; produto: 400 {'nome': 'nome não pode ficar em branco'}",
+   "resultado": "Falhou",
+   "chamadas": [
+    {
+     "metodo": "POST",
+     "rota": "/usuarios",
+     "corpo": {
+      "nome": "   ",
+      "email": "espacos.1796081982@qa.dev",
+      "password": "senha123",
+      "administrador": "false"
+     },
+     "comToken": false,
+     "status": 201,
+     "resposta": {
+      "message": "Cadastro realizado com sucesso",
+      "_id": "RJajoRsIWRQ3PoeG"
+     },
+     "ms": 6
+    },
+    {
+     "metodo": "POST",
+     "rota": "/produtos",
+     "corpo": {
+      "nome": "   ",
+      "preco": 1,
+      "descricao": "x",
+      "quantidade": 1
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "nome": "nome não pode ficar em branco"
+     },
+     "ms": 28
+    }
+   ]
+  },
+  {
+   "id": "CT-012",
+   "titulo": "administrador fora de \"true\" ou \"false\" é recusado",
+   "esperado": "400 nos dois envios (booleano true e o texto \"sim\")",
+   "obtido": "status [400, 400]",
+   "resultado": "Passou",
+   "chamadas": [
+    {
+     "metodo": "POST",
+     "rota": "/usuarios",
+     "corpo": {
+      "nome": "Adm",
+      "email": "adm0.1796081982@qa.dev",
+      "password": "senha123",
+      "administrador": true
+     },
+     "comToken": false,
+     "status": 400,
+     "resposta": {
+      "administrador": "administrador deve ser 'true' ou 'false'"
+     },
+     "ms": 27
+    },
+    {
+     "metodo": "POST",
+     "rota": "/usuarios",
+     "corpo": {
+      "nome": "Adm",
+      "email": "adm1.1796081982@qa.dev",
+      "password": "senha123",
+      "administrador": "sim"
+     },
+     "comToken": false,
+     "status": 400,
+     "resposta": {
+      "administrador": "administrador deve ser 'true' ou 'false'"
+     },
+     "ms": 16
+    }
+   ]
+  },
+  {
+   "id": "CT-023",
+   "titulo": "Preço e quantidade decimais são recusados",
+   "esperado": "400 para preço 10.5 e para quantidade 1.5",
+   "obtido": "400 {'preco': 'preco deve ser um inteiro'}; 400 {'quantidade': 'quantidade deve ser um inteiro'}",
+   "resultado": "Passou",
+   "chamadas": [
+    {
+     "metodo": "POST",
+     "rota": "/produtos",
+     "corpo": {
+      "nome": "Decimal A 1796081982",
+      "preco": 10.5,
+      "descricao": "x",
+      "quantidade": 1
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "preco": "preco deve ser um inteiro"
+     },
+     "ms": 17
+    },
+    {
+     "metodo": "POST",
+     "rota": "/produtos",
+     "corpo": {
+      "nome": "Decimal B 1796081982",
+      "preco": 10,
+      "descricao": "x",
+      "quantidade": 1.5
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "quantidade": "quantidade deve ser um inteiro"
+     },
+     "ms": 15
+    }
+   ]
+  },
+  {
+   "id": "CT-025",
+   "titulo": "PUT de produto com ID inexistente cria cadastro novo",
+   "esperado": "201 \"Cadastro realizado com sucesso\" com um _id novo",
+   "obtido": "201: {'message': 'Cadastro realizado com sucesso', '_id': 'vYLNB0846ADNqrV1'}",
+   "resultado": "Passou",
+   "chamadas": [
+    {
+     "metodo": "PUT",
+     "rota": "/produtos/naoexiste1234567",
+     "corpo": {
+      "nome": "Criado pelo PUT 1796081982",
+      "preco": 5,
+      "descricao": "x",
+      "quantidade": 1
+     },
+     "comToken": true,
+     "status": 201,
+     "resposta": {
+      "message": "Cadastro realizado com sucesso",
+      "_id": "vYLNB0846ADNqrV1"
+     },
+     "ms": 20
+    }
+   ]
+  },
+  {
+   "id": "CT-033",
+   "titulo": "Quantidade 0, negativa ou decimal no carrinho é recusada",
+   "esperado": "400 para 0, -1 e 1.5, e o estoque não muda",
+   "obtido": "status [400, 400, 400], estoque 10",
+   "resultado": "Passou",
+   "chamadas": [
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ei0sVv5yzwRh9HEu",
+        "quantidade": 0
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "produtos[0].quantidade": "produtos[0].quantidade deve ser um número positivo"
+     },
+     "ms": 30
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ei0sVv5yzwRh9HEu",
+        "quantidade": -1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "produtos[0].quantidade": "produtos[0].quantidade deve ser um número positivo"
+     },
+     "ms": 16
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ei0sVv5yzwRh9HEu",
+        "quantidade": 1.5
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "produtos[0].quantidade": "produtos[0].quantidade deve ser um inteiro"
+     },
+     "ms": 15
+    },
+    {
+     "metodo": "GET",
+     "rota": "/produtos/ei0sVv5yzwRh9HEu",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "nome": "Teclado qtd 1796081982",
+      "preco": 100,
+      "descricao": "evidência",
+      "quantidade": 10,
+      "_id": "ei0sVv5yzwRh9HEu"
+     },
+     "ms": 14
+    }
+   ]
+  },
+  {
+   "id": "CT-034",
+   "titulo": "20 clientes ao mesmo tempo pelo último item: só um leva",
+   "esperado": "Em cada rodada, um 201, dezenove 400 e estoque 0",
+   "obtido": "rodada 1: 1 carrinho criado, estoque 0; rodada 2: 1 carrinho criado, estoque 0; rodada 3: 1 carrinho criado, estoque 0; rodada 4: 1 carrinho criado, estoque 0; rodada 5: 1 carrinho criado, estoque 0",
+   "resultado": "Passou",
+   "chamadas": [
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 18
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 16
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 201,
+     "resposta": {
+      "message": "Cadastro realizado com sucesso",
+      "_id": "5LyfDG8wHXY6CFER"
+     },
+     "ms": 30
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 29
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 29
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 29
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 34
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 37
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 39
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 44
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 48
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 49
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 53
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 58
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 60
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 64
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 67
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 71
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 75
+    },
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "ITZhaJUSSLkhPS9q",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 400,
+     "resposta": {
+      "message": "Produto não possui quantidade suficiente",
+      "item": {
+       "idProduto": "ITZhaJUSSLkhPS9q",
+       "quantidade": 1,
+       "quantidadeEstoque": 0,
+       "index": 0
+      }
+     },
+     "ms": 79
+    },
+    {
+     "metodo": "GET",
+     "rota": "/produtos/ITZhaJUSSLkhPS9q",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "nome": "Ultimo item 0 1796081982",
+      "preco": 100,
+      "descricao": "evidência",
+      "quantidade": 0,
+      "_id": "ITZhaJUSSLkhPS9q"
+     },
+     "ms": 4
+    },
+    {
+     "metodo": "GET",
+     "rota": "/produtos/fsZxZHzA6zO0A8zH",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "nome": "Ultimo item 1 1796081982",
+      "preco": 100,
+      "descricao": "evidência",
+      "quantidade": 0,
+      "_id": "fsZxZHzA6zO0A8zH"
+     },
+     "ms": 15
+    },
+    {
+     "metodo": "GET",
+     "rota": "/produtos/UuVyGJcIJouQzf0F",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "nome": "Ultimo item 2 1796081982",
+      "preco": 100,
+      "descricao": "evidência",
+      "quantidade": 0,
+      "_id": "UuVyGJcIJouQzf0F"
+     },
+     "ms": 5
+    },
+    {
+     "metodo": "GET",
+     "rota": "/produtos/Z7BUSCUsPNEO1rFq",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "nome": "Ultimo item 3 1796081982",
+      "preco": 100,
+      "descricao": "evidência",
+      "quantidade": 0,
+      "_id": "Z7BUSCUsPNEO1rFq"
+     },
+     "ms": 5
+    },
+    {
+     "metodo": "GET",
+     "rota": "/produtos/l3zo69UEXvDtai1j",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "nome": "Ultimo item 4 1796081982",
+      "preco": 100,
+      "descricao": "evidência",
+      "quantidade": 0,
+      "_id": "l3zo69UEXvDtai1j"
+     },
+     "ms": 4
+    }
+   ]
+  },
+  {
+   "id": "CT-037",
+   "titulo": "Preço alterado depois não muda o carrinho aberto",
+   "esperado": "O carrinho guarda o preço da hora da compra (50), mesmo depois do produto ir para 999",
+   "obtido": "precoUnitario 50, precoTotal 50",
+   "resultado": "Passou",
+   "chamadas": [
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "NucCy7ITgr2SDwGD",
+        "quantidade": 1
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 201,
+     "resposta": {
+      "message": "Cadastro realizado com sucesso",
+      "_id": "Ief1HZEQFQQxb5Ix"
+     },
+     "ms": 18
+    },
+    {
+     "metodo": "PUT",
+     "rota": "/produtos/NucCy7ITgr2SDwGD",
+     "corpo": {
+      "nome": "Mouse preco 1796081982",
+      "preco": 999,
+      "descricao": "evidência",
+      "quantidade": 9
+     },
+     "comToken": true,
+     "status": 200,
+     "resposta": {
+      "message": "Registro alterado com sucesso"
+     },
+     "ms": 29
+    },
+    {
+     "metodo": "GET",
+     "rota": "/carrinhos/Ief1HZEQFQQxb5Ix",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "produtos": [
+       {
+        "idProduto": "NucCy7ITgr2SDwGD",
+        "quantidade": 1,
+        "precoUnitario": 50
+       }
+      ],
+      "precoTotal": 50,
+      "quantidadeTotal": 1,
+      "idUsuario": "4iO41aXdAO6zRndW",
+      "_id": "Ief1HZEQFQQxb5Ix"
+     },
+     "ms": 29
+    }
+   ]
+  },
+  {
+   "id": "CT-044",
+   "titulo": "Swagger em português descreve o PUT /produtos corretamente",
+   "esperado": "A descrição fala em \"produto\" com o ID informado, como em inglês e espanhol",
+   "obtido": "pt-BR: \"Caso não seja encontrado usuário com o ID informado é realizado novo cadastro ao invés de alteração.\"",
+   "resultado": "Falhou",
+   "chamadas": [
+    {
+     "metodo": "GET",
+     "rota": "/swagger.json?lang=pt-BR",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "paths./produtos/{_id}.put.description": "Não é permitido cadastrar produto com nome já utilizado.\nCaso não seja encontrado usuário com o ID informado é realizado novo cadastro ao invés de alteração."
+     },
+     "ms": 6
+    },
+    {
+     "metodo": "GET",
+     "rota": "/swagger.json?lang=en",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "paths./produtos/{_id}.put.description": "It is not allowed to register a product with a name already in use.\nIf no product is found with the given ID, a new record is created instead of an update."
+     },
+     "ms": 27
+    },
+    {
+     "metodo": "GET",
+     "rota": "/swagger.json?lang=es",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "paths./produtos/{_id}.put.description": "No se permite registrar un producto con un nombre ya utilizado.\nSi no se encuentra un producto con el ID informado, se crea un nuevo registro en lugar de una modificación."
+     },
+     "ms": 7
+    }
+   ]
+  },
+  {
+   "id": "EXP-01",
+   "titulo": "PUT /usuarios sem token promove cliente a administrador",
+   "esperado": "Registro do comportamento: a rota de usuários não pede token",
+   "obtido": "PUT sem token: 200; depois o ex-cliente cadastrou produto: 201",
+   "resultado": "Registrado",
+   "chamadas": [
+    {
+     "metodo": "PUT",
+     "rota": "/usuarios/oYEn7eScHR0n4884",
+     "corpo": {
+      "nome": "promovido",
+      "email": "promovido.1796081982@qa.dev",
+      "password": "senha123",
+      "administrador": "true"
+     },
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "message": "Registro alterado com sucesso"
+     },
+     "ms": 15
+    },
+    {
+     "metodo": "POST",
+     "rota": "/login",
+     "corpo": {
+      "email": "promovido.1796081982@qa.dev",
+      "password": "senha123"
+     },
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "message": "Login realizado com sucesso",
+      "authorization": "Bearer <token>"
+     },
+     "ms": 15
+    },
+    {
+     "metodo": "POST",
+     "rota": "/produtos",
+     "corpo": {
+      "nome": "Produto do promovido 1796081982",
+      "preco": 1,
+      "descricao": "x",
+      "quantidade": 1
+     },
+     "comToken": true,
+     "status": 201,
+     "resposta": {
+      "message": "Cadastro realizado com sucesso",
+      "_id": "2k6L9pRwuLdjK5GX"
+     },
+     "ms": 18
+    }
+   ]
+  },
+  {
+   "id": "EXP-02",
+   "titulo": "Ajuste de estoque com carrinho aberto e depois cancelado",
+   "esperado": "Pergunta para o PO: o estoque final deveria ser 10 ou 13?",
+   "obtido": "estoque com o carrinho aberto 7; admin acertou para 10; depois do cancelamento 13",
+   "resultado": "Registrado",
+   "chamadas": [
+    {
+     "metodo": "POST",
+     "rota": "/carrinhos",
+     "corpo": {
+      "produtos": [
+       {
+        "idProduto": "prboICQOR7W63Qfr",
+        "quantidade": 3
+       }
+      ]
+     },
+     "comToken": true,
+     "status": 201,
+     "resposta": {
+      "message": "Cadastro realizado com sucesso",
+      "_id": "fVUsKZFY1eJG34Vq"
+     },
+     "ms": 33
+    },
+    {
+     "metodo": "GET",
+     "rota": "/produtos/prboICQOR7W63Qfr",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "nome": "Mouse inventario 1796081982",
+      "preco": 50,
+      "descricao": "evidência",
+      "quantidade": 7,
+      "_id": "prboICQOR7W63Qfr"
+     },
+     "ms": 26
+    },
+    {
+     "metodo": "PUT",
+     "rota": "/produtos/prboICQOR7W63Qfr",
+     "corpo": {
+      "nome": "Mouse inventario 1796081982",
+      "preco": 50,
+      "descricao": "evidência",
+      "quantidade": 10
+     },
+     "comToken": true,
+     "status": 200,
+     "resposta": {
+      "message": "Registro alterado com sucesso"
+     },
+     "ms": 9
+    },
+    {
+     "metodo": "DELETE",
+     "rota": "/carrinhos/cancelar-compra",
+     "corpo": null,
+     "comToken": true,
+     "status": 200,
+     "resposta": {
+      "message": "Registro excluído com sucesso. Estoque dos produtos reabastecido"
+     },
+     "ms": 23
+    },
+    {
+     "metodo": "GET",
+     "rota": "/produtos/prboICQOR7W63Qfr",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "nome": "Mouse inventario 1796081982",
+      "preco": 50,
+      "descricao": "evidência",
+      "quantidade": 13,
+      "_id": "prboICQOR7W63Qfr"
+     },
+     "ms": 28
+    }
+   ]
+  },
+  {
+   "id": "EXP-03",
+   "titulo": "Número enviado como texto",
+   "esperado": "Registro do comportamento: preço e quantidade como texto (\"10\")",
+   "obtido": "201; gravado como preco=10, quantidade=5",
+   "resultado": "Registrado",
+   "chamadas": [
+    {
+     "metodo": "POST",
+     "rota": "/produtos",
+     "corpo": {
+      "nome": "Texto 1796081982",
+      "preco": "10",
+      "descricao": "x",
+      "quantidade": "5"
+     },
+     "comToken": true,
+     "status": 201,
+     "resposta": {
+      "message": "Cadastro realizado com sucesso",
+      "_id": "jVeP2RNh7IAeIaTs"
+     },
+     "ms": 18
+    },
+    {
+     "metodo": "GET",
+     "rota": "/produtos/jVeP2RNh7IAeIaTs",
+     "corpo": null,
+     "comToken": false,
+     "status": 200,
+     "resposta": {
+      "nome": "Texto 1796081982",
+      "preco": 10,
+      "descricao": "x",
+      "quantidade": 5,
+      "_id": "jVeP2RNh7IAeIaTs"
+     },
+     "ms": 28
+    }
+   ]
+  },
+  {
+   "id": "EXP-04",
+   "titulo": "Senha de 1 caractere",
+   "esperado": "Registro do comportamento: não há regra de senha no Swagger",
+   "obtido": "201: Cadastro realizado com sucesso",
+   "resultado": "Registrado",
+   "chamadas": [
+    {
+     "metodo": "POST",
+     "rota": "/usuarios",
+     "corpo": {
+      "nome": "Senha curta",
+      "email": "senha.1796081982@qa.dev",
+      "password": "1",
+      "administrador": "false"
+     },
+     "comToken": false,
+     "status": 201,
+     "resposta": {
+      "message": "Cadastro realizado com sucesso",
+      "_id": "wvZmwRoheMbFIYeJ"
+     },
+     "ms": 17
+    }
+   ]
+  }
+ ]
+}

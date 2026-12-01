@@ -1,0 +1,5 @@
+id,titulo,regra,severidade,prioridade,status,arquivo,evidencia
+BUG-001,"Swagger em português fala em ""usuário"" na rota de editar produto",RN-19,Baixa,Baixa,Aberto,BUG-001-swagger-put-produtos.md,CT-044
+BUG-002,Cadastro aceita o mesmo e-mail com maiúsculas diferentes,RN-04,Média,Alta,Aberto,BUG-002-email-maiusculas-duplica-cadastro.md,CT-009
+BUG-003,Cadastro de usuário aceita nome só com espaços,RN-05,Baixa,Média,Aberto,BUG-003-nome-usuario-em-branco.md,CT-011
+BUG-004,"Qualquer pessoa, sem token, promove um cliente a administrador",—,Crítica,Baixa,Fechado: por projeto,BUG-004-promover-admin-sem-token.md,EXP-01

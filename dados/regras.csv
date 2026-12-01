@@ -1,0 +1,20 @@
+id,modulo,regra,fonte
+RN-01,Login,Login com e-mail e senha cadastrados devolve um token Bearer válido por 10 minutos,POST /login
+RN-02,Login,Login com e-mail ou senha incorretos devolve 401,POST /login
+RN-03,Login,"Rotas protegidas recusam token ausente, inválido, expirado ou de usuário excluído (401)",components.responses.TokenInvalido
+RN-04,Usuários,Não é permitido cadastrar usuário com e-mail já utilizado,POST /usuarios
+RN-05,Usuários,"Cadastro de usuário exige nome, e-mail válido, senha e administrador ""true"" ou ""false""; ID no formato certo","POST /usuarios, GET /usuarios/{_id}"
+RN-06,Usuários,PUT de usuário com ID inexistente faz cadastro novo em vez de alteração,PUT /usuarios/{_id}
+RN-07,Usuários,Não é permitido excluir usuário com carrinho,DELETE /usuarios/{_id}
+RN-08,Produtos,"Só administrador cadastra, edita e exclui produtos (403 para quem não é)","POST, PUT e DELETE /produtos"
+RN-09,Produtos,Não é permitido cadastrar produto com nome já utilizado,POST /produtos
+RN-10,Produtos,"Produto exige nome, preço inteiro maior que zero e quantidade inteira maior ou igual a zero",POST /produtos
+RN-11,Produtos,PUT de produto altera o cadastro; com ID inexistente faz cadastro novo,PUT /produtos/{_id}
+RN-12,Produtos,Não é permitido excluir produto que faz parte de carrinho,DELETE /produtos/{_id}
+RN-13,Carrinho e estoque,Carrinho exige token e cada usuário só pode ter um carrinho,POST /carrinhos
+RN-14,Carrinho e estoque,"Itens do carrinho: sem produto repetido, produto existente, quantidade inteira positiva e até o estoque",POST /carrinhos
+RN-15,Carrinho e estoque,Cadastrar carrinho baixa o estoque de cada produto e calcula o total,POST /carrinhos
+RN-16,Carrinho e estoque,Concluir compra exclui o carrinho e mantém a baixa do estoque,DELETE /carrinhos/concluir-compra
+RN-17,Carrinho e estoque,Cancelar compra exclui o carrinho e devolve o estoque,DELETE /carrinhos/cancelar-compra
+RN-18,Contrato e documentação,As respostas seguem o contrato publicado (campos e tipos),swagger.json
+RN-19,Contrato e documentação,A documentação (Swagger) descreve cada rota corretamente nos três idiomas,swagger.json?lang=
