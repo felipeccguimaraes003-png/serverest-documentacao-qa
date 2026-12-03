@@ -19,7 +19,7 @@ A página deste projeto busca as rodadas mais recentes dos dois, junta com os ca
 | [Casos de teste](docs/casos-de-teste.md) | 44 casos para 19 regras, com prioridade, passos, esperado e onde cada um roda |
 | [Matriz de rastreabilidade](docs/matriz-de-rastreabilidade.md) | Regra × casos × pytest × Newman × evidência × bugs |
 | [Bug reports](docs/bugs/) | 4 bugs: 3 abertos e 1 fechado "por projeto", cada um com passos, esperado × obtido e curl |
-| [Sessão exploratória](docs/sessao-exploratoria.md) | Missão, o que eu tentei, achados e uma pergunta para o PO |
+| [Sessão exploratória](docs/sessao-exploratoria.md) | Missão, o que foi tentado, achados e uma pergunta para o PO |
 | [Relatório de execução](docs/relatorio-de-execucao.md) | O ciclo de 30/11/2026: números, bugs, ressalvas e o veredito |
 | [Evidências](evidencias/2026-11-30/avulsos.md) | Requisição, resposta e curl de cada caso executado fora das suítes |
 
@@ -30,7 +30,7 @@ A página deste projeto busca as rodadas mais recentes dos dois, junta com os ca
 | Casos | 44 (41 passaram, 3 falharam) |
 | Regras cobertas | 19 de 19 |
 | Testes automáticos ligados a casos | 56 de 56 (30 pytest + 26 Newman) |
-| Bugs | 3 abertos (1 média, 2 baixas) e 1 fechado por projeto |
+| Bugs | 3 abertos (1 média, 2 baixas) e 1 fechado por projeto. Registrados só neste repositório: não foram enviados como Issue ao projeto da ServeRest |
 | Veredito | 🟡 Pode liberar com ressalvas |
 
 ## Por que a planilha manda
@@ -64,7 +64,7 @@ python tools/gerar_documentos.py --conferir --rodadas
 Para coletar evidências novas (cria uma pasta com a data do dia em `evidencias/`):
 
 ```powershell
-docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:latest
+docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:3.5.0
 python evidencias/coletar.py
 python tools/gerar_documentos.py
 ```

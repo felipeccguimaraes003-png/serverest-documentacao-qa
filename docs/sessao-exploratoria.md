@@ -14,9 +14,9 @@
 
 As suítes do pytest e do Newman já cobrem o caminho feliz e as recusas documentadas. Aqui a ideia era fazer o que um cliente apressado, um admin distraído ou dois clientes ao mesmo tempo fariam.
 
-## O que eu tentei
+## O que foi tentado
 
-1. **Corrida pelo último item.** Um produto com 1 no estoque e 20 clientes logados disparando `POST /carrinhos` no mesmo instante (uma barreira segura todas as threads e solta juntas). Repeti 5 vezes.
+1. **Corrida pelo último item.** Um produto com 1 no estoque e 20 clientes logados disparando `POST /carrinhos` no mesmo instante (uma barreira segura todas as threads e solta juntas). Repetido 5 vezes.
 2. **Quantidades estranhas no carrinho:** 0, -1, 1.5, `"2"` (texto) e `null`.
 3. **Campos do produto no limite:** preço 0, 10.5, -1, 10<sup>16</sup>, texto `"10"`; quantidade 1.5 e -1; nome só com espaços.
 4. **Cadastro de usuário:** o mesmo e-mail com maiúsculas diferentes, senha de 1 caractere, nome só com espaços, administrador como booleano.
@@ -60,5 +60,5 @@ Não abri como bug porque o Swagger não define o que o campo `quantidade` signi
 ## Lições da sessão
 
 - A validação de tipo da API é boa: decimais, negativos e zero são recusados com mensagens claras. A mesma clareza falta entre módulos (o nome em branco é tratado diferente em usuário e produto).
-- Concorrência estava no topo da minha lista de medo e passou limpa. Ficou como caso fixo no roteiro, porque concorrência que passa hoje pode quebrar amanhã.
+- Concorrência estava no topo da lista de riscos e passou limpa. Ficou como caso fixo no roteiro, porque concorrência que passa hoje pode quebrar amanhã.
 - Ler a documentação nos três idiomas achou um bug que nenhum teste automático acharia.

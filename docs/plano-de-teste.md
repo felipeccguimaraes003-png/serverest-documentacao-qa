@@ -11,7 +11,7 @@
 
 Responder uma pergunta antes de liberar: **a loja vende sem perder estoque e sem deixar ninguém entrar onde não deve?**
 
-Na prática, o plano define o que eu testo, como, onde roda e qual é a regra para dizer "pode liberar" ou "não pode liberar". As regras vêm do Swagger da própria API: cada frase que promete um comportamento virou uma regra (RN-01 a RN-19) e cada regra tem pelo menos um caso de teste.
+Na prática, o plano define o que é testado, como, onde roda e qual é a regra para dizer "pode liberar" ou "não pode liberar". As regras vêm do Swagger da própria API: cada frase que promete um comportamento virou uma regra (RN-01 a RN-19) e cada regra tem pelo menos um caso de teste.
 
 ## 2. Escopo
 
@@ -45,7 +45,7 @@ flowchart LR
     E -- cancelar --> G[Carrinho excluído<br>estoque volta N]
 ```
 
-As perguntas que eu faço em cada ponto: o estoque baixou exatamente N? Voltou inteiro? Dois clientes ao mesmo tempo conseguem levar o último item? Alguém mexeu no estoque com o carrinho aberto?
+As perguntas em cada ponto: o estoque baixou exatamente N? Voltou inteiro? Dois clientes ao mesmo tempo conseguem levar o último item? Alguém mexeu no estoque com o carrinho aberto?
 
 ## 4. Estratégia
 
@@ -93,7 +93,7 @@ O veredito é calculado do mesmo jeito aqui e na [página do projeto](https://fe
 
 ## 8. Riscos
 
-| ID | Risco | Probabilidade | Impacto | O que eu faço |
+| ID | Risco | Probabilidade | Impacto | O que é feito |
 |---|---|---|---|---|
 | R-01 | Estoque fica errado depois de cancelar, concluir ou de compras simultâneas | Baixa | Alto | Casos Críticos de baixa e devolução nas duas suítes; CT-034 dispara 20 compras ao mesmo tempo pelo último item |
 | R-02 | Cadastro duplicado: o PUT com ID inexistente cria registro novo, e o e-mail aceita variação de maiúsculas | Média | Médio | CT-014 e CT-025 documentam o PUT; o [BUG-002](bugs/BUG-002-email-maiusculas-duplica-cadastro.md) registra o e-mail |

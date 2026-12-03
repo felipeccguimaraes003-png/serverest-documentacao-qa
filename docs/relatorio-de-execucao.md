@@ -11,7 +11,7 @@
 
 > ## 🟡 PODE LIBERAR COM RESSALVAS
 >
-> Nenhum caso Crítico ou Alto falhou e as duas suítes automáticas passaram inteiras. Ficam três bugs abertos, nenhum de severidade Crítica ou Alta: o mais importante é o e-mail duplicado ([BUG-002](bugs/BUG-002-email-maiusculas-duplica-cadastro.md)), que eu corrigiria antes da próxima versão.
+> Nenhum caso Crítico ou Alto falhou e as duas suítes automáticas passaram inteiras. Ficam três bugs abertos, nenhum de severidade Crítica ou Alta. O mais importante é o e-mail duplicado ([BUG-002](bugs/BUG-002-email-maiusculas-duplica-cadastro.md)): severidade Média, mas prioridade Alta, porque fura uma regra escrita no Swagger. A recomendação é corrigi-lo antes da próxima versão.
 
 O critério está na seção 7 do plano. A [página do projeto](https://felipeccguimaraes003-png.github.io/serverest-documentacao-qa/) recalcula o veredito com as rodadas mais recentes. Este relatório é a foto do dia 30/11.
 

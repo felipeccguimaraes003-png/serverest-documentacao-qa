@@ -19,7 +19,7 @@ body:
     id: ambiente
     attributes:
       label: Ambiente
-      placeholder: ServeRest 3.5.0, Docker paulogoncalvesbh/serverest:latest, http://localhost:3000
+      placeholder: ServeRest 3.5.0, Docker paulogoncalvesbh/serverest:3.5.0, http://localhost:3000
     validations:
       required: true
   - type: textarea

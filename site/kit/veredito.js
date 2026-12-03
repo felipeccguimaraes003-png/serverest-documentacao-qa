@@ -51,7 +51,7 @@ export function painelVeredito(h) {
   const t = h.totais;
   const legenda = {
     libera: 'Todos os critérios do plano de teste foram cumpridos.',
-    ressalvas: 'Nada grave falhou, mas há pendências pequenas. Libera, com a lista de ressalvas abaixo.',
+    ressalvas: 'Nada grave falhou, mas há pendências. Libera, com a lista de ressalvas abaixo.',
     bloqueia: 'Pelo menos um critério de bloqueio foi atingido. Não libera até resolver.',
   }[v.nivel];
 

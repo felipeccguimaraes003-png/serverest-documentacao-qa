@@ -74,7 +74,7 @@ export const PROJETO = {
   ],
   final: {
     libera: 'Pode liberar! Todas as regras conferidas, todas as rodadas verdes e nenhum bug aberto. É raro, aproveita.',
-    ressalvas: 'Pode liberar, com ressalvas. Nada crítico quebrou, mas sobraram {n} pendências pequenas. Elas vão escritas junto da liberação.',
+    ressalvas: 'Pode liberar, com ressalvas. Nada crítico quebrou, mas sobraram {n} pendências. Elas vão escritas junto da liberação, com a prioridade de cada uma.',
     bloqueia: 'Não pode liberar. {n} motivo(s) de bloqueio pelo plano de teste. Sem isso resolvido, a versão não sai.',
   },
 
@@ -84,20 +84,20 @@ export const PROJETO = {
     ['Casos de teste', '44 casos com prioridade, passos, esperado e onde cada um roda.', 'docs/casos-de-teste.md', 'disquete'],
     ['Matriz de rastreabilidade', 'Regra × casos × pytest × Newman × evidência × bugs.', 'docs/matriz-de-rastreabilidade.md', 'controle'],
     ['Bug reports', 'Passos, esperado × obtido, severidade, prioridade e curl.', 'docs/bugs', 'game-over'],
-    ['Sessão exploratória', 'Missão, o que eu tentei, achados e uma pergunta para o PO.', 'docs/sessao-exploratoria.md', 'olho-piramide'],
+    ['Sessão exploratória', 'Missão, o que foi tentado, achados e uma pergunta para o PO.', 'docs/sessao-exploratoria.md', 'olho-piramide'],
     ['Relatório de execução', 'O ciclo de 30/11/2026: números, bugs, ressalvas e o veredito.', 'docs/relatorio-de-execucao.md', 'estrela'],
     ['Evidências', 'Requisição, resposta e curl de cada caso executado fora das suítes.', 'evidencias/2026-11-30/avulsos.md', 'luva-pegando'],
     ['Modelo de bug report', 'O formulário de Issue do GitHub para abrir um bug do jeito certo.', '.github/ISSUE_TEMPLATE/bug-report.yml', 'mais-1up'],
   ],
   porque: [
-    'Código de teste mostra como eu testo. Este projeto mostra o quê e por quê: de onde vem cada caso, o que ficou de fora de propósito e qual é a regra para liberar.',
+    'Código de teste mostra como se testa. Este projeto mostra o quê e por quê: de onde vem cada caso, o que ficou de fora de propósito e qual é a regra para liberar.',
     'Toda regra que o Swagger da ServeRest promete virou uma linha da matriz, e toda linha tem pelo menos um caso que roda de verdade, no pytest, no Newman ou num roteiro que guarda a evidência.',
-    'E bug report do jeito que eu gosto de receber: passos que reproduzem, esperado contra obtido e o curl pronto. Se não dá para reproduzir, ainda não é bug.',
+    'E bug report do jeito que ajuda quem vai corrigir: passos que reproduzem, esperado contra obtido e o curl pronto. Se não dá para reproduzir, ainda não é bug.',
   ],
   competencias: ['Plano de teste', 'Casos de teste', 'Matriz de rastreabilidade', 'Bug report', 'Teste exploratório', 'Critério de homologação', 'Python', 'GitHub Actions'],
   fluxo: [
     'Li o Swagger da ServeRest e transformei cada promessa numa regra (RN-01 a RN-19).',
-    'Para cada regra escrevi os casos numa planilha (dados/casos.csv), com prioridade e onde cada um roda.',
+    'Para cada regra, os casos foram escritos numa planilha (dados/casos.csv), com prioridade e onde cada um roda.',
     'Os casos automatizados apontam para os testes do pytest e as requisições do Newman. Os outros rodam no roteiro de evidências, que guarda requisição, resposta e curl.',
     'Um script gera os casos e a matriz em Markdown e os dados desta página. O CI falha se algum teste publicado não estiver ligado a um caso.',
     'Esta página busca as rodadas mais recentes do pytest e do Newman e aplica os critérios de saída do plano para dar o veredito.',
@@ -128,7 +128,7 @@ export const PROJETO = {
     comandos: [
       ['1. Baixar o projeto', `git clone https://github.com/${USUARIO}/${REPO}.git; cd ${REPO}`],
       ['2. Conferir casos, matriz e rastreabilidade', 'python tools/gerar_documentos.py --conferir --rodadas'],
-      ['3. Subir a ServeRest', 'docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:latest'],
+      ['3. Subir a ServeRest', 'docker run -d --name serverest -p 3000:3000 paulogoncalvesbh/serverest:3.5.0'],
       ['4. Coletar evidências novas e gerar os documentos', 'python evidencias/coletar.py; python tools/gerar_documentos.py'],
     ],
   },
