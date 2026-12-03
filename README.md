@@ -89,3 +89,7 @@ site/               a página (HTML, CSS e JS puros, sem build)
 ## Por que este projeto
 
 Eu já escrevo caso de teste, abro bug com evidência e participo de homologação no trabalho, com XML, log e SQL. Aqui é o mesmo jeito de trabalhar, com requisição, resposta e curl, num sistema que qualquer pessoa pode subir e conferir.
+
+## Como este projeto foi feito
+
+A ideia, o escopo e as decisões são meus: o problema a resolver, o que entra e o que fica de fora, o visual e os critérios de qualidade. O código, os testes e a documentação foram escritos com o Claude, uma IA da Anthropic, a partir das minhas instruções; por isso os commits trazem "Co-Authored-By: Claude". Revisei todo o código e os documentos antes de publicar, pedi correções e apontei defeitos.
